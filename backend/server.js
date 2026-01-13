@@ -13,6 +13,7 @@ app.use(cors());
 app.use(express.json());
 
 // Connect DB
+//asyncrounously start the database connection
 connectDB();
 
 // Routes
@@ -22,6 +23,7 @@ app.get("/", (req, res) => {
   res.send("Backend API is running");
 });
 
+//synchrinously start the server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () =>
   console.log(`Server running on port ${PORT}`)
